@@ -91,8 +91,8 @@ export function ProfileSettings({ user }: { user: User }) {
           placeholder="https://..."
         />
 
-        <div className="border-t border-stone-200 pt-4">
-          <h3 className="mb-3 text-sm font-medium text-stone-700">
+        <div className="border-t border-slate-200 pt-4">
+          <h3 className="mb-3 text-sm font-medium text-slate-700">
             Social Links
           </h3>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -139,7 +139,7 @@ export function ProfileSettings({ user }: { user: User }) {
             {saving ? "Saving..." : "Save Profile"}
           </Button>
           {message && (
-            <span className="text-sm text-amber-600">{message}</span>
+            <span className="text-sm text-violet-600">{message}</span>
           )}
         </div>
       </form>

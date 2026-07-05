@@ -105,7 +105,7 @@ export function CollectionEditor({
     <div>
       <Link
         href="/dashboard/collections"
-        className="mb-4 inline-flex items-center gap-2 text-sm text-stone-500 hover:text-stone-700"
+        className="mb-4 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Collections
@@ -142,7 +142,7 @@ export function CollectionEditor({
 
       {initialProducts.length === 0 ? (
         <Card className="py-8 text-center">
-          <p className="text-stone-500">
+          <p className="text-slate-500">
             No products yet. Add your first product recommendation!
           </p>
         </Card>
@@ -151,20 +151,20 @@ export function CollectionEditor({
           {initialProducts.map((product) => (
             <Card key={product.id} className="p-4">
               <div className="flex items-start gap-3">
-                <GripVertical className="mt-1 h-5 w-5 shrink-0 cursor-grab text-stone-300" />
+                <GripVertical className="mt-1 h-5 w-5 shrink-0 cursor-grab text-slate-300" />
                 <div className="flex-1">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="font-medium text-stone-900">
+                      <h3 className="font-medium text-slate-900">
                         {product.title}
                       </h3>
                       {product.description && (
-                        <p className="mt-0.5 text-sm text-stone-500">
+                        <p className="mt-0.5 text-sm text-slate-500">
                           {product.description}
                         </p>
                       )}
                       {product.priceHint && (
-                        <p className="mt-0.5 font-mono text-sm text-amber-600">
+                        <p className="mt-0.5 font-mono text-sm text-violet-600">
                           {product.priceHint}
                         </p>
                       )}
@@ -177,9 +177,9 @@ export function CollectionEditor({
                     </button>
                   </div>
 
-                  <div className="mt-3 border-t border-stone-100 pt-3">
+                  <div className="mt-3 border-t border-slate-100 pt-3">
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="text-xs font-medium uppercase tracking-wide text-stone-400">
+                      <span className="text-xs font-medium uppercase tracking-wide text-slate-400">
                         Affiliate Links
                       </span>
                       <button
@@ -188,7 +188,7 @@ export function CollectionEditor({
                             editingLinks === product.id ? null : product.id
                           )
                         }
-                        className="text-xs text-amber-600 hover:underline"
+                        className="text-xs text-violet-600 hover:underline"
                       >
                         {editingLinks === product.id ? "Done" : "Manage"}
                       </button>
@@ -201,14 +201,14 @@ export function CollectionEditor({
                             key={link.id}
                             className="flex items-center gap-2 text-sm"
                           >
-                            <span className="w-16 font-mono text-xs text-stone-400">
+                            <span className="w-16 font-mono text-xs text-slate-400">
                               {link.region}
                             </span>
-                            <span className="flex-1 truncate text-stone-600">
+                            <span className="flex-1 truncate text-slate-600">
                               {link.url}
                             </span>
                             {link.network && (
-                              <span className="rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-500">
+                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-500">
                                 {link.network}
                               </span>
                             )}
@@ -230,7 +230,7 @@ export function CollectionEditor({
                         <select
                           value={linkRegion}
                           onChange={(e) => setLinkRegion(e.target.value)}
-                          className="rounded border border-stone-300 px-2 py-1 text-sm"
+                          className="rounded border border-slate-300 px-2 py-1 text-sm"
                         >
                           {REGIONS.map((r) => (
                             <option key={r.code} value={r.code}>
@@ -242,12 +242,12 @@ export function CollectionEditor({
                           placeholder="Affiliate URL"
                           value={linkUrl}
                           onChange={(e) => setLinkUrl(e.target.value)}
-                          className="flex-1 rounded border border-stone-300 px-2 py-1 text-sm"
+                          className="flex-1 rounded border border-slate-300 px-2 py-1 text-sm"
                         />
                         <select
                           value={linkNetwork}
                           onChange={(e) => setLinkNetwork(e.target.value)}
-                          className="rounded border border-stone-300 px-2 py-1 text-sm"
+                          className="rounded border border-slate-300 px-2 py-1 text-sm"
                         >
                           <option value="">Network</option>
                           {AFFILIATE_NETWORKS.map((n) => (

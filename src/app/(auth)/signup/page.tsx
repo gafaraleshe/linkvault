@@ -55,10 +55,10 @@ export default function SignupPage() {
     <div className="flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-bold text-stone-900">
+          <h1 className="text-2xl font-bold text-slate-900">
             Create your storefront
           </h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-slate-500">
             Join LinkVault and start sharing your recommendations
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function SignupPage() {
             }
             required
           />
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-slate-400">
             linkvault.app/{username || "yourname"}
           </p>
           <Input
@@ -100,9 +100,9 @@ export default function SignupPage() {
         </form>
 
         <div className="my-4 flex items-center gap-3">
-          <div className="h-px flex-1 bg-stone-200" />
-          <span className="text-xs text-stone-400">OR</span>
-          <div className="h-px flex-1 bg-stone-200" />
+          <div className="h-px flex-1 bg-slate-200" />
+          <span className="text-xs text-slate-400">OR</span>
+          <div className="h-px flex-1 bg-slate-200" />
         </div>
 
         <Button
@@ -132,12 +132,12 @@ export default function SignupPage() {
         </Button>
 
         {message && (
-          <p className="mt-4 text-center text-sm text-amber-600">{message}</p>
+          <p className="mt-4 text-center text-sm text-violet-600">{message}</p>
         )}
 
-        <p className="mt-6 text-center text-sm text-stone-500">
+        <p className="mt-6 text-center text-sm text-slate-500">
           Already have an account?{" "}
-          <Link href="/login" className="text-amber-600 hover:underline">
+          <Link href="/login" className="text-violet-600 hover:underline">
             Sign in
           </Link>
         </p>

@@ -44,8 +44,8 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-bold text-stone-900">Welcome back</h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <h1 className="text-2xl font-bold text-slate-900">Welcome back</h1>
+          <p className="mt-1 text-sm text-slate-500">
             Sign in to your LinkVault account
           </p>
         </div>
@@ -66,9 +66,9 @@ export default function LoginPage() {
         </form>
 
         <div className="my-4 flex items-center gap-3">
-          <div className="h-px flex-1 bg-stone-200" />
-          <span className="text-xs text-stone-400">OR</span>
-          <div className="h-px flex-1 bg-stone-200" />
+          <div className="h-px flex-1 bg-slate-200" />
+          <span className="text-xs text-slate-400">OR</span>
+          <div className="h-px flex-1 bg-slate-200" />
         </div>
 
         <Button
@@ -98,12 +98,12 @@ export default function LoginPage() {
         </Button>
 
         {message && (
-          <p className="mt-4 text-center text-sm text-amber-600">{message}</p>
+          <p className="mt-4 text-center text-sm text-violet-600">{message}</p>
         )}
 
-        <p className="mt-6 text-center text-sm text-stone-500">
+        <p className="mt-6 text-center text-sm text-slate-500">
           Don&apos;t have an account?{" "}
-          <Link href="/signup" className="text-amber-600 hover:underline">
+          <Link href="/signup" className="text-violet-600 hover:underline">
             Sign up
           </Link>
         </p>

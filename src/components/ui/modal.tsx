@@ -41,11 +41,11 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
       >
         <div className="mb-4 flex items-center justify-between">
           {title && (
-            <h2 className="text-lg font-semibold text-stone-900">{title}</h2>
+            <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
           )}
           <button
             onClick={onClose}
-            className="ml-auto rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-600"
+            className="ml-auto rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
           >
             <X className="h-5 w-5" />
           </button>

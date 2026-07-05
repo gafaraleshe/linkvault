@@ -88,7 +88,7 @@ export default async function CollectionPage({
     <div className="mx-auto max-w-2xl px-4 py-12">
       <Link
         href={`/${username}`}
-        className="mb-6 inline-flex items-center gap-2 text-sm text-stone-500 hover:text-stone-700"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to {user.displayName}
@@ -97,11 +97,11 @@ export default async function CollectionPage({
       <StorefrontProfile user={user} />
 
       <div className="mt-8">
-        <h2 className="mb-2 text-xl font-bold text-stone-900">
+        <h2 className="mb-2 text-xl font-bold text-slate-900">
           {collection.title}
         </h2>
         {collection.description && (
-          <p className="mb-6 text-stone-600">{collection.description}</p>
+          <p className="mb-6 text-slate-600">{collection.description}</p>
         )}
 
         <div className="space-y-4">
@@ -109,7 +109,7 @@ export default async function CollectionPage({
             <ProductCard key={product.id} product={product} />
           ))}
           {collectionProducts.length === 0 && (
-            <p className="text-center text-stone-400">
+            <p className="text-center text-slate-400">
               No products in this collection yet.
             </p>
           )}
@@ -117,11 +117,11 @@ export default async function CollectionPage({
       </div>
 
       <footer className="mt-12 text-center">
-        <p className="text-xs text-stone-400">
+        <p className="text-xs text-slate-400">
           Powered by{" "}
-          <a href="/" className="text-amber-600 hover:underline">
+          <Link href="/" className="text-violet-600 hover:underline">
             LinkVault
-          </a>
+          </Link>
         </p>
       </footer>
     </div>

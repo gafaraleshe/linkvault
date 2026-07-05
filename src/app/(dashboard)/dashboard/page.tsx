@@ -81,19 +81,19 @@ export default async function DashboardPage() {
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
         <Card>
           <CardContent>
-            <p className="text-sm text-stone-500">Total Clicks</p>
+            <p className="text-sm text-slate-500">Total Clicks</p>
             <p className="mt-1 text-3xl font-bold">{totalClicks.count}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent>
-            <p className="text-sm text-stone-500">Collections</p>
+            <p className="text-sm text-slate-500">Collections</p>
             <p className="mt-1 text-3xl font-bold">{totalCollections.count}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent>
-            <p className="text-sm text-stone-500">Products</p>
+            <p className="text-sm text-slate-500">Products</p>
             <p className="mt-1 text-3xl font-bold">{totalProducts.count}</p>
           </CardContent>
         </Card>

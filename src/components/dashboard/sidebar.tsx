@@ -29,9 +29,9 @@ export function Sidebar({ username }: { username?: string }) {
   };
 
   return (
-    <aside className="flex h-full w-64 flex-col border-r border-stone-200 bg-white">
-      <div className="border-b border-stone-200 p-6">
-        <Link href="/" className="text-xl font-bold text-stone-900">
+    <aside className="flex h-full w-64 flex-col border-r border-slate-200 bg-white">
+      <div className="border-b border-slate-200 p-6">
+        <Link href="/" className="text-xl font-bold text-slate-900">
           LinkVault
         </Link>
       </div>
@@ -43,8 +43,8 @@ export function Sidebar({ username }: { username?: string }) {
             className={cn(
               "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
               pathname === item.href
-                ? "bg-stone-100 text-stone-900"
-                : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                ? "bg-slate-100 text-slate-900"
+                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
             )}
           >
             <item.icon className="h-4 w-4" />
@@ -55,17 +55,17 @@ export function Sidebar({ username }: { username?: string }) {
           <Link
             href={`/${username}`}
             target="_blank"
-            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
           >
             <ExternalLink className="h-4 w-4" />
             View Storefront
           </Link>
         )}
       </nav>
-      <div className="border-t border-stone-200 p-4">
+      <div className="border-t border-slate-200 p-4">
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
         >
           <LogOut className="h-4 w-4" />
           Sign out

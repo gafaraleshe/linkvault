@@ -14,12 +14,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
           {
-            "bg-stone-900 text-white hover:bg-stone-800": variant === "primary",
-            "bg-amber-500 text-white hover:bg-amber-600": variant === "secondary",
-            "border border-stone-300 bg-transparent hover:bg-stone-100": variant === "outline",
-            "bg-transparent hover:bg-stone-100": variant === "ghost",
+            "bg-brand-600 text-white shadow-sm hover:bg-brand-700": variant === "primary",
+            "bg-slate-900 text-white hover:bg-slate-800": variant === "secondary",
+            "border border-slate-300 bg-white text-slate-900 hover:bg-slate-50": variant === "outline",
+            "bg-transparent text-slate-700 hover:bg-slate-100": variant === "ghost",
             "bg-red-600 text-white hover:bg-red-700": variant === "danger",
           },
           {

@@ -20,7 +20,7 @@ export function CollectionCard({
     >
       <Link
         href={`/${username}/${collection.slug}`}
-        className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+        className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
       >
         <div className="flex items-center gap-4">
           {collection.coverImageUrl && (
@@ -31,15 +31,15 @@ export function CollectionCard({
             />
           )}
           <div>
-            <h3 className="font-semibold text-stone-900">{collection.title}</h3>
+            <h3 className="font-semibold text-slate-900">{collection.title}</h3>
             {collection.description && (
-              <p className="mt-0.5 text-sm text-stone-500">
+              <p className="mt-0.5 text-sm text-slate-500">
                 {collection.description}
               </p>
             )}
           </div>
         </div>
-        <ChevronRight className="h-5 w-5 text-stone-300" />
+        <ChevronRight className="h-5 w-5 text-slate-300" />
       </Link>
     </motion.div>
   );

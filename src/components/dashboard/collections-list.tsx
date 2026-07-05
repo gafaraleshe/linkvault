@@ -73,7 +73,7 @@ export function CollectionsList({
 
       {initialCollections.length === 0 ? (
         <Card className="py-12 text-center">
-          <p className="text-stone-500">
+          <p className="text-slate-500">
             No collections yet. Create your first one!
           </p>
         </Card>
@@ -84,16 +84,16 @@ export function CollectionsList({
               key={collection.id}
               className="flex items-center gap-4 p-4"
             >
-              <GripVertical className="h-5 w-5 shrink-0 cursor-grab text-stone-300" />
+              <GripVertical className="h-5 w-5 shrink-0 cursor-grab text-slate-300" />
               <div className="flex-1">
                 <Link
                   href={`/dashboard/collections/${collection.id}`}
-                  className="font-medium text-stone-900 hover:text-amber-600"
+                  className="font-medium text-slate-900 hover:text-violet-600"
                 >
                   {collection.title}
                 </Link>
                 {collection.description && (
-                  <p className="mt-0.5 text-sm text-stone-500">
+                  <p className="mt-0.5 text-sm text-slate-500">
                     {collection.description}
                   </p>
                 )}
@@ -103,7 +103,7 @@ export function CollectionsList({
                   onClick={() =>
                     handleTogglePublish(collection.id, collection.isPublished)
                   }
-                  className="rounded p-1.5 text-stone-400 hover:bg-stone-100"
+                  className="rounded p-1.5 text-slate-400 hover:bg-slate-100"
                   title={collection.isPublished ? "Unpublish" : "Publish"}
                 >
                   {collection.isPublished ? (
@@ -114,7 +114,7 @@ export function CollectionsList({
                 </button>
                 <Link
                   href={`/dashboard/collections/${collection.id}`}
-                  className="rounded p-1.5 text-stone-400 hover:bg-stone-100"
+                  className="rounded p-1.5 text-slate-400 hover:bg-slate-100"
                 >
                   <Pencil className="h-4 w-4" />
                 </Link>
