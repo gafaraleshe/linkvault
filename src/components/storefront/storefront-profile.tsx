@@ -16,12 +16,12 @@ export function StorefrontProfile({ user }: { user: User }) {
         <img
           src={user.avatarUrl}
           alt={user.displayName}
-          className="mx-auto mb-4 h-20 w-20 rounded-full object-cover ring-2 ring-stone-200"
+          className="mx-auto mb-4 h-20 w-20 rounded-full object-cover ring-2 ring-slate-200"
         />
       )}
-      <h1 className="text-2xl font-bold text-stone-900">{user.displayName}</h1>
+      <h1 className="text-2xl font-bold text-slate-900">{user.displayName}</h1>
       {user.bio && (
-        <p className="mx-auto mt-2 max-w-md text-stone-600">{user.bio}</p>
+        <p className="mx-auto mt-2 max-w-md text-slate-600">{user.bio}</p>
       )}
       {socialLinks && Object.values(socialLinks).some(Boolean) && (
         <div className="mt-3 flex justify-center gap-3">
@@ -34,7 +34,7 @@ export function StorefrontProfile({ user }: { user: User }) {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-stone-400 hover:text-stone-600"
+              className="text-sm text-slate-400 hover:text-slate-600"
             >
               Instagram
             </a>
@@ -44,7 +44,7 @@ export function StorefrontProfile({ user }: { user: User }) {
               href={socialLinks.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-stone-400 hover:text-stone-600"
+              className="text-sm text-slate-400 hover:text-slate-600"
             >
               YouTube
             </a>
@@ -58,7 +58,7 @@ export function StorefrontProfile({ user }: { user: User }) {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-stone-400 hover:text-stone-600"
+              className="text-sm text-slate-400 hover:text-slate-600"
             >
               TikTok
             </a>
@@ -72,7 +72,7 @@ export function StorefrontProfile({ user }: { user: User }) {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-stone-400 hover:text-stone-600"
+              className="text-sm text-slate-400 hover:text-slate-600"
             >
               Twitter
             </a>
@@ -82,7 +82,7 @@ export function StorefrontProfile({ user }: { user: User }) {
               href={socialLinks.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-stone-400 hover:text-stone-600"
+              className="text-sm text-slate-400 hover:text-slate-600"
             >
               Website
             </a>

@@ -48,7 +48,7 @@ export function AnalyticsCharts({
               </AreaChart>
             </ResponsiveContainer>
           ) : (
-            <p className="py-12 text-center text-sm text-stone-400">
+            <p className="py-12 text-center text-sm text-slate-400">
               No click data yet. Share your storefront to start tracking!
             </p>
           )}
@@ -75,7 +75,7 @@ export function AnalyticsCharts({
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <p className="py-8 text-center text-sm text-stone-400">
+            <p className="py-8 text-center text-sm text-slate-400">
               No product clicks yet.
             </p>
           )}
@@ -92,7 +92,7 @@ export function AnalyticsCharts({
                   key={c.country}
                   className="flex items-center justify-between"
                 >
-                  <span className="text-sm text-stone-700">
+                  <span className="text-sm text-slate-700">
                     {c.country || "Unknown"}
                   </span>
                   <span className="font-mono text-sm font-medium">
@@ -102,7 +102,7 @@ export function AnalyticsCharts({
               ))}
             </div>
           ) : (
-            <p className="py-8 text-center text-sm text-stone-400">
+            <p className="py-8 text-center text-sm text-slate-400">
               No country data yet.
             </p>
           )}
@@ -119,7 +119,7 @@ export function AnalyticsCharts({
                   key={r.referrer}
                   className="flex items-center justify-between"
                 >
-                  <span className="truncate text-sm text-stone-700">
+                  <span className="truncate text-sm text-slate-700">
                     {r.referrer || "Direct"}
                   </span>
                   <span className="ml-2 font-mono text-sm font-medium">
@@ -129,7 +129,7 @@ export function AnalyticsCharts({
               ))}
             </div>
           ) : (
-            <p className="py-8 text-center text-sm text-stone-400">
+            <p className="py-8 text-center text-sm text-slate-400">
               No referrer data yet.
             </p>
           )}

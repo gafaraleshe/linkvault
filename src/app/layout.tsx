@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
+import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "LinkVault — Your Product Storefront",
+  title: "LinkVault — One link for every affiliate, every region",
   description:
-    "Create your storefront for product recommendations with smart affiliate link routing.",
+    "The storefront for creators: gather all your affiliate links in one place and earn commission from every visitor, no matter where they shop.",
 };
 
 export default function RootLayout({
@@ -13,14 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-screen bg-ivory text-ink antialiased">
+    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
+      <body className="min-h-screen bg-white text-slate-900 antialiased">
         {children}
       </body>
     </html>

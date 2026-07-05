@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { users, collections } from "@/lib/db/schema";
@@ -67,17 +68,17 @@ export default async function StorefrontPage({
           />
         ))}
         {userCollections.length === 0 && (
-          <p className="text-center text-stone-400">
+          <p className="text-center text-slate-400">
             No collections to show yet.
           </p>
         )}
       </div>
       <footer className="mt-12 text-center">
-        <p className="text-xs text-stone-400">
+        <p className="text-xs text-slate-400">
           Powered by{" "}
-          <a href="/" className="text-amber-600 hover:underline">
+          <Link href="/" className="text-violet-600 hover:underline">
             LinkVault
-          </a>
+          </Link>
         </p>
       </footer>
     </div>
