@@ -7,7 +7,15 @@ export async function middleware(request: NextRequest) {
   // stash it in a cookie so /api/click/[productId] can route to the right
   // regional affiliate link. (Next.js removed `request.geo` in v15.)
   const country = detectCountry(request.headers);
-  const response = await updateSession(request);
+
+  // Only the dashboard requires an authenticated session. Public marketing
+  // and storefront pages must keep rendering even when Supabase isn't
+  // configured, so we never run auth (and never risk a 500) on them.
+  const needsAuth = request.nextUrl.pathname.startsWith("/dashboard");
+  const response = needsAuth
+    ? await updateSession(request)
+    : NextResponse.next({ request });
+
   if (country) {
     response.cookies.set("visitor-country", country, {
       httpOnly: false,
