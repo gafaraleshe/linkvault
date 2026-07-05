@@ -1,282 +1,440 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Globe,
-  BarChart3,
   Link2,
   Layers,
+  BarChart3,
+  Wallet,
   ShieldCheck,
   Sparkles,
+  Check,
+  Star,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  Container,
+  Eyebrow,
+  MButton,
+  Pill,
+  SectionHeading,
+} from "@/components/marketing/primitives";
+import { StorefrontMock } from "@/components/marketing/storefront-mock";
+
+const networks = [
+  "Amazon Associates",
+  "Impact",
+  "CJ Affiliate",
+  "ShareASale",
+  "Awin",
+  "LTK",
+  "Rakuten",
+  "Skimlinks",
+];
 
 const features = [
   {
     icon: Globe,
     title: "Commission from every region",
-    description:
-      "One product, many storefronts. LinkVault auto-detects each visitor's country and routes them to your matching regional affiliate link — so you earn whether they shop from New York, London, or Tokyo.",
+    body: "Attach an affiliate link per country. LinkVault auto-detects each visitor and routes them to the link that pays where they shop — never lose an international sale again.",
   },
   {
     icon: Link2,
     title: "Every network, never locked in",
-    description:
-      "Amazon Associates, Impact, CJ, ShareASale, Awin, LTK, or a plain direct link — mix any network on any product. Your links, your tags, your commission.",
+    body: "Amazon, Impact, CJ, ShareASale, Awin, LTK, or a plain direct link. Mix any network on any product — your links, your tags, your commission.",
   },
   {
     icon: Layers,
     title: "Curated collections",
-    description:
-      "Group your picks into shoppable kits — camera gear, desk setup, skincare shelf — each with its own clean, fast public page.",
+    body: "Group your picks into shoppable kits — camera gear, desk setup, skincare shelf — each with its own clean, fast public page.",
   },
   {
     icon: BarChart3,
     title: "Analytics that pay off",
-    description:
-      "See clicks per product and per collection, and which countries your audience buys from — so you know exactly what to promote next.",
+    body: "Track clicks per product and per collection, and see exactly which countries your audience buys from, so you know what to promote next.",
+  },
+  {
+    icon: Wallet,
+    title: "Keep 100% of what you earn",
+    body: "No markups, no link skimming, no cut of your commission. LinkVault routes the click and gets out of the way.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Yours, not rented",
+    body: "Own your storefront and your audience. Import from a closing platform in minutes and keep every link in one place you control.",
   },
 ];
 
-const container = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.08 } },
-};
+const stats = [
+  { value: "1 link", label: "For your entire audience" },
+  { value: "13+", label: "Regions routed automatically" },
+  { value: "0%", label: "Cut taken from your commission" },
+  { value: "< 5 min", label: "To migrate and go live" },
+];
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
-
-const steps = [
+const testimonials = [
   {
-    n: "01",
-    title: "Claim your handle",
-    body: "Grab linkvault.app/you and make it the only link in your bio.",
+    quote:
+      "Half my followers are outside the US. LinkVault finally pays me on all of them — my affiliate income jumped the first month.",
+    name: "Maya R.",
+    role: "Tech & lifestyle creator",
   },
   {
-    n: "02",
-    title: "Add products & links",
-    body: "Drop in your recommendations and paste an affiliate link per region.",
+    quote:
+      "Kit shutting down was a scare. I imported everything into LinkVault in an afternoon and it looks better than before.",
+    name: "Devon K.",
+    role: "Photography YouTuber",
   },
   {
-    n: "03",
-    title: "Earn everywhere",
-    body: "We route every visitor to the right link and track every click.",
+    quote:
+      "One page, every network, and I can finally see which countries actually convert. This is what a storefront should be.",
+    name: "Priya S.",
+    role: "Home & kitchen reviewer",
   },
 ];
 
-export default function LandingPage() {
+const navLinks = [
+  { label: "Features", href: "#features" },
+  { label: "How it works", href: "#how" },
+  { label: "Creators", href: "#creators" },
+];
+
+function Wordmark() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Nav */}
-      <nav className="sticky top-0 z-30 border-b border-slate-100 bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <span className="flex items-center gap-2 text-lg font-bold text-slate-900">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-600 text-white">
-              <Layers className="h-4 w-4" />
-            </span>
-            LinkVault
-          </span>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="text-sm font-medium text-slate-600 hover:text-slate-900"
-            >
+    <Link
+      href="/"
+      className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-[var(--mkt-ink)]"
+    >
+      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--mkt-primary)] text-[13px] font-bold text-white">
+        <Layers className="h-3.5 w-3.5" />
+      </span>
+      LinkVault
+    </Link>
+  );
+}
+
+export default function Landing() {
+  const reduce = useReducedMotion();
+  const rise = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: {
+            duration: 0.6,
+            delay,
+            ease: [0.22, 1, 0.36, 1] as const,
+          },
+        };
+  const reveal = {
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    whileInView: reduce ? undefined : { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "-80px" },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+  };
+
+  return (
+    <div className="mkt min-h-screen">
+      {/* ===== Nav ===== */}
+      <header className="sticky top-0 z-50 border-b border-[var(--mkt-hairline-soft)] bg-[var(--mkt-canvas)]/80 backdrop-blur-xl">
+        <Container className="flex h-14 items-center justify-between gap-4">
+          <div className="flex items-center gap-8">
+            <Wordmark />
+            <nav className="hidden items-center gap-1 md:flex">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-md px-3 py-1.5 text-[14px] text-[var(--mkt-ink-subtle)] transition-colors hover:text-[var(--mkt-ink)]"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div className="flex items-center gap-2">
+            <MButton variant="ghost" size="sm" href="/login">
               Sign in
-            </Link>
-            <Link href="/signup">
-              <Button size="sm">Get started</Button>
-            </Link>
+            </MButton>
+            <MButton variant="primary" size="sm" href="/signup">
+              Get started
+            </MButton>
           </div>
-        </div>
-      </nav>
+        </Container>
+      </header>
 
-      {/* Hero */}
-      <section className="bg-brand-wash">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl px-6 pt-20 pb-16 text-center"
-        >
-          <Link
-            href="/signup"
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-100"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            Kit.co is shutting down — bring your storefront home
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-          <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            All your affiliate links.
-            <br />
-            <span className="text-gradient-brand">Commission everywhere.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-            LinkVault is the storefront for influencers. Collect every
-            affiliate link in one beautiful page, and let smart geo-routing send
-            each visitor to the right regional link — so you get paid no matter
-            where your audience shops.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/signup">
-              <Button size="lg">
-                Create your storefront
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button size="lg" variant="outline">
-                Sign in
-              </Button>
-            </Link>
-          </div>
-          <p className="mt-4 text-xs text-slate-500">
-            Free to start · No credit card · Keep 100% of your commission
-          </p>
-        </motion.div>
-
-        {/* Example storefront preview */}
-        <div className="mx-auto max-w-md px-6 pb-20">
+      {/* ===== Hero ===== */}
+      <section className="relative overflow-hidden">
+        <div className="mkt-grid-bg pointer-events-none absolute inset-0 opacity-60" />
+        <div
+          className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-30 blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(124,58,237,0.55), transparent 70%)",
+          }}
+        />
+        <Container className="relative pt-20 pb-16 sm:pt-28">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-brand-600/5"
+            className="flex flex-col items-center text-center"
+            {...rise(0)}
           >
-            <div className="text-center">
-              <div className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-bold text-white">
-                C
-              </div>
-              <h3 className="font-bold text-slate-900">@creator</h3>
-              <p className="mt-1 text-sm text-slate-500">
-                Tech reviewer & photographer
-              </p>
+            <Pill className="mb-6">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--mkt-primary-hover)]" />
+              Kit.co is shutting down — bring your storefront home
+            </Pill>
+            <h1 className="mkt-display max-w-[18ch] text-[clamp(40px,7vw,80px)] text-[var(--mkt-ink)]">
+              All your affiliate links, earning everywhere
+            </h1>
+            <p className="mt-6 max-w-[56ch] text-[clamp(17px,2vw,20px)] leading-relaxed text-[var(--mkt-ink-subtle)]">
+              LinkVault is the storefront for influencers. Collect every
+              affiliate link in one page, and let smart geo-routing send each
+              visitor to the right regional link — so you get paid no matter
+              where your audience shops.
+            </p>
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
+              <MButton size="lg" href="/signup">
+                Create your storefront
+                <ArrowRight className="h-4 w-4" />
+              </MButton>
+              <MButton variant="secondary" size="lg" href="/login">
+                Sign in
+              </MButton>
             </div>
-            <div className="mt-6 space-y-3">
-              {["My Camera Gear", "Desk Setup", "Travel Essentials"].map(
-                (name) => (
-                  <div
-                    key={name}
-                    className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-3 transition-colors hover:border-brand-200 hover:bg-brand-50/50"
-                  >
-                    <span className="text-sm font-medium text-slate-700">
-                      {name}
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-brand-400" />
-                  </div>
-                )
-              )}
+            <div className="mt-5 flex items-center gap-2 text-[13px] text-[var(--mkt-ink-tertiary)]">
+              <Check className="h-3.5 w-3.5 text-[var(--mkt-success)]" />
+              Free to start
+              <span className="mx-1 h-1 w-1 rounded-full bg-[var(--mkt-hairline-strong)]" />
+              No cut of your commission
             </div>
           </motion.div>
-        </div>
+
+          <motion.div
+            className="relative mx-auto mt-16 max-w-[1000px]"
+            {...rise(0.15)}
+          >
+            <div
+              className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0 -z-10 rounded-[32px] opacity-40 blur-[100px]"
+              style={{
+                background:
+                  "radial-gradient(60% 60% at 50% 0%, rgba(124,58,237,0.4), transparent 70%)",
+              }}
+            />
+            <StorefrontMock />
+          </motion.div>
+        </Container>
       </section>
 
-      {/* Features */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-wider text-brand-600">
-            Why LinkVault
-          </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Built to earn you more than a link-in-bio
-          </h2>
-          <p className="mt-4 text-slate-600">
-            Everything Kit did, plus the one thing it never solved — getting you
-            paid on international traffic.
+      {/* ===== Network marquee ===== */}
+      <section className="border-y border-[var(--mkt-hairline-soft)] py-12">
+        <Container>
+          <p className="text-center text-[13px] text-[var(--mkt-ink-tertiary)]">
+            Works with every affiliate network you already use
           </p>
-        </div>
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="mt-12 grid gap-6 sm:grid-cols-2"
-        >
-          {features.map((feature) => (
-            <motion.div
-              key={feature.title}
-              variants={item}
-              className="rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md"
-            >
-              <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600">
-                <feature.icon className="h-5 w-5" />
-              </div>
-              <h3 className="mb-2 font-semibold text-slate-900">
-                {feature.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-slate-600">
-                {feature.description}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
+          <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+            <div className="mkt-marquee-track flex w-max items-center gap-14">
+              {[...networks, ...networks].map((name, i) => (
+                <span
+                  key={i}
+                  className="whitespace-nowrap text-[18px] font-semibold tracking-tight text-[var(--mkt-mock-ink-3)]"
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Container>
       </section>
 
-      {/* How it works */}
-      <section className="border-y border-slate-100 bg-slate-50/70">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Live in three steps
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {steps.map((s) => (
-              <div
-                key={s.n}
-                className="rounded-2xl border border-slate-200 bg-white p-6"
+      {/* ===== Feature grid ===== */}
+      <section id="features" className="py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Everything you need"
+            title="Built to earn you more than a link-in-bio"
+            description="Everything the closing platforms did, plus the one thing they never solved — getting you paid on international traffic."
+          />
+          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f, i) => (
+              <motion.div
+                key={f.title}
+                {...reveal}
+                transition={{ ...reveal.transition, delay: i * 0.05 }}
+                className="mkt-panel group rounded-xl p-6 transition-[colors,transform] duration-300 hover:-translate-y-1 hover:border-[var(--mkt-hairline-strong)]"
               >
-                <span className="font-mono text-sm font-semibold text-brand-600">
-                  {s.n}
-                </span>
-                <h3 className="mt-3 font-semibold text-slate-900">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {s.body}
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--mkt-hairline)] bg-[var(--mkt-surface-2)] text-[var(--mkt-primary-hover)] transition-colors group-hover:border-[var(--mkt-primary)]/40">
+                  <f.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-[18px] font-medium tracking-tight text-[var(--mkt-ink)]">
+                  {f.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[var(--mkt-ink-subtle)]">
+                  {f.body}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-4xl px-6 py-24 text-center">
-        <div className="rounded-3xl border border-brand-100 bg-gradient-to-b from-brand-50 to-white px-6 py-16">
-          <ShieldCheck className="mx-auto h-10 w-10 text-brand-600" />
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Ready to own your storefront?
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-slate-600">
-            Set it up in minutes, keep every penny of commission, and never lose
-            an international sale again.
-          </p>
-          <Link href="/signup">
-            <Button size="lg" className="mt-8">
-              Get started for free
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
-        </div>
+      {/* ===== Spotlight: geo-routing ===== */}
+      <section id="how" className="py-24">
+        <Container>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            <div>
+              <Eyebrow>How it works</Eyebrow>
+              <h2 className="mkt-display mt-4 text-[clamp(28px,4vw,42px)] text-[var(--mkt-ink)]">
+                One product. Every region. The right link, automatically.
+              </h2>
+              <p className="mt-5 text-[17px] leading-relaxed text-[var(--mkt-ink-subtle)]">
+                Add a product once and paste an affiliate link for each country.
+                When a follower clicks, LinkVault reads their region and forwards
+                them to the matching link — falling back to a worldwide default
+                so a sale is never lost.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {[
+                  "Automatic country detection at the edge",
+                  "Per-region links across any network",
+                  "Every click logged by country for analytics",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-[15px] text-[var(--mkt-ink-muted)]"
+                  >
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--mkt-primary)]/15">
+                      <Check className="h-3 w-3 text-[var(--mkt-primary-hover)]" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <MButton variant="secondary" href="/signup">
+                  Start building
+                  <ArrowRight className="h-4 w-4" />
+                </MButton>
+              </div>
+            </div>
+            <motion.div {...reveal}>
+              <StorefrontMock />
+            </motion.div>
+          </div>
+        </Container>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-200 py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-sm text-slate-500 sm:flex-row">
-          <span className="flex items-center gap-2 font-semibold text-slate-700">
-            <span className="grid h-5 w-5 place-items-center rounded bg-brand-600 text-white">
-              <Layers className="h-3 w-3" />
-            </span>
-            LinkVault
+      {/* ===== Stats band ===== */}
+      <section className="border-y border-[var(--mkt-hairline-soft)] py-16">
+        <Container>
+          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+            {stats.map((s, i) => (
+              <motion.div
+                key={s.label}
+                {...reveal}
+                transition={{ ...reveal.transition, delay: i * 0.05 }}
+                className="text-center"
+              >
+                <span className="mkt-display block text-[clamp(32px,5vw,48px)] text-[var(--mkt-ink)]">
+                  {s.value}
+                </span>
+                <div className="mt-2 text-[14px] text-[var(--mkt-ink-subtle)]">
+                  {s.label}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ===== Testimonials ===== */}
+      <section id="creators" className="py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Loved by creators"
+            title="The storefront creators actually own"
+          />
+          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {testimonials.map((t, i) => (
+              <motion.figure
+                key={t.name}
+                {...reveal}
+                transition={{ ...reveal.transition, delay: i * 0.05 }}
+                className="mkt-panel flex flex-col rounded-xl p-7"
+              >
+                <div className="flex gap-0.5 text-[var(--mkt-primary-hover)]">
+                  {Array.from({ length: 5 }).map((_, j) => (
+                    <Star key={j} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-[var(--mkt-ink-muted)]">
+                  &ldquo;{t.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[var(--mkt-primary)] to-[var(--mkt-primary-hover)] text-[13px] font-semibold text-white">
+                    {t.name.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="text-[14px] font-medium text-[var(--mkt-ink)]">
+                      {t.name}
+                    </div>
+                    <div className="text-[12px] text-[var(--mkt-ink-tertiary)]">
+                      {t.role}
+                    </div>
+                  </div>
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ===== CTA banner ===== */}
+      <section className="pb-28">
+        <Container>
+          <div
+            className="relative overflow-hidden rounded-[24px] border border-[var(--mkt-hairline-strong)] px-8 py-16 text-center sm:px-16"
+            style={{ backgroundColor: "var(--mkt-surface-1)" }}
+          >
+            <div
+              className="pointer-events-none absolute inset-0 opacity-40"
+              style={{
+                background:
+                  "radial-gradient(60% 120% at 50% 0%, rgba(124,58,237,0.35), transparent 70%)",
+              }}
+            />
+            <div className="relative">
+              <h2 className="mkt-display mx-auto max-w-[18ch] text-[clamp(28px,4.5vw,46px)] text-[var(--mkt-ink)]">
+                Own your storefront. Earn everywhere.
+              </h2>
+              <p className="mx-auto mt-4 max-w-[52ch] text-[17px] text-[var(--mkt-ink-subtle)]">
+                Set it up in minutes, keep every penny of commission, and never
+                lose an international sale again. Free to start.
+              </p>
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <MButton size="lg" href="/signup">
+                  Create your storefront
+                  <ArrowRight className="h-4 w-4" />
+                </MButton>
+                <MButton variant="secondary" size="lg" href="/login">
+                  Sign in
+                </MButton>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ===== Footer ===== */}
+      <footer className="border-t border-[var(--mkt-hairline-soft)] py-10">
+        <Container className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <Wordmark />
+          <span className="text-[12px] text-[var(--mkt-ink-tertiary)]">
+            © {new Date().getFullYear()} LinkVault — a Gaffy Studios product.
+            Built for creators.
           </span>
-          <p>
-            &copy; {new Date().getFullYear()} LinkVault — a Gaffy Studios
-            product. Built for creators.
-          </p>
-        </div>
+        </Container>
       </footer>
     </div>
   );
